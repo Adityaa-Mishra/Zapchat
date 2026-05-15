@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFE500" />
+  <title>⚡ ZapChat — Meet Someone New</title>
+  <meta name="description" content="The most fun random video chat app for Gen-Z. Meet new people instantly." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (utility helpers only) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+
+<!-- ============================
+     GLOBAL NAVBAR
+     ============================ -->
+<nav class="navbar" id="global-navbar">
+  <a href="#" class="navbar-logo" data-nav="page-landing">
+    ⚡ <span>ZapChat</span>
+  </a>
+
+  <ul class="navbar-links">
+    <li><a href="#" data-nav="page-landing">Home</a></li>
+    <li><a href="#" data-nav="page-history">History</a></li>
+    <li><a href="#" data-nav="page-profile">Profile</a></li>
+    <li>
+      <a href="#" data-nav="page-gender" class="btn btn-primary btn-sm" style="border:3px solid black;">
+        Start Chatting ⚡
+      </a>
+    </li>
+  </ul>
+
+  <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#" data-nav="page-landing">🏠 Home</a>
+  <a href="#" data-nav="page-gender">⚡ Start Chatting</a>
+  <a href="#" data-nav="page-history">📞 Call History</a>
+  <a href="#" data-nav="page-profile">👤 Profile</a>
+</div>
+<div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
+
+<!-- ============================
+     PAGE 1: LANDING
+     ============================ -->
+<div class="page" id="page-landing">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="floating-elements">
+      <div class="float-el">⚡</div>
+      <div class="float-el">💬</div>
+      <div class="float-el">🎉</div>
+      <div class="float-el">🔥</div>
+      <div class="float-el">🌍</div>
+    </div>
+    <div class="hero-bg-shape hero-bg-shape-1"></div>
+    <div class="hero-bg-shape hero-bg-shape-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        2,847 people online right now
+      </div>
+
+      <h1 class="hero-title">
+        Meet<br/>
+        <span class="highlight">Someone</span>
+        <span class="highlight-coral">Awesome</span> Now
+      </h1>
+
+      <p class="hero-subtitle">
+        Instant random video chats with real people worldwide.<br/>
+        No sign up, no BS. Just connect and vibe. ✨
+      </p>
+
+      <div class="hero-cta-group">
+        <button class="btn btn-blue btn-lg" id="hero-start-btn">
+          ⚡ Start Chatting
+        </button>
+        <button class="btn btn-ghost btn-lg" data-nav="page-gender">
+          👀 See how it works
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-value" data-counter="2847" data-suffix="">0</div>
+          <div class="stat-label">Online Now</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" data-counter="1200000" data-suffix="+">0</div>
+          <div class="stat-label">Total Calls</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" data-counter="180" data-suffix="+">0</div>
+          <div class="stat-label">Countries</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section">
+    <div class="section-header">
+      <span class="section-tag">✨ Why ZapChat?</span>
+      <h2 class="section-title">Built different.<br/>For real ones.</h2>
+      <p class="section-desc">Everything your old video chat was missing.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">⚡</span>
+        <h3 class="feature-title">Instant Matching</h3>
+        <p class="feature-desc">Under 5 seconds to your next conversation. Our smart algo finds your vibe match in real-time.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎯</span>
+        <h3 class="feature-title">Smart Filters</h3>
+        <p class="feature-desc">Choose who you want to talk to. Filter by gender, interests, and more. Your preferences, your calls.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔒</span>
+        <h3 class="feature-title">Safe Space</h3>
+        <p class="feature-desc">AI moderation + one-tap reporting. We take safety seriously so you can have fun worry-free.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📱</span>
+        <h3 class="feature-title">Mobile First</h3>
+        <p class="feature-desc">Built for your phone. Front/rear cam switch, thumb-friendly controls, and app-like experience.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💬</span>
+        <h3 class="feature-title">In-Call Chat</h3>
+        <p class="feature-desc">Text while you're live. Share links, memes, or just type when you can't speak. Multi-modal vibes.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌍</span>
+        <h3 class="feature-title">Global Network</h3>
+        <p class="feature-desc">180+ countries, millions of users. The world is literally one tap away. No cap.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-section">
+    <div class="section-header">
+      <span class="section-tag">🔥 Simple</span>
+      <h2 class="section-title" style="color: var(--white);">3 steps.<br/>That's it.</h2>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <h3 class="step-title">Set Your Vibe</h3>
+        <p class="step-desc">Tell us who you are and who you want to meet. Quick 10-second setup.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <h3 class="step-title">Get Matched</h3>
+        <p class="step-desc">Our engine connects you with someone compatible in under 5 seconds.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <h3 class="step-title">Vibe Out</h3>
+        <p class="step-desc">Talk, laugh, chat in-call, or just skip to the next. You're in control.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <span class="cta-emoji">⚡</span>
+    <h2 class="section-title">Ready to zap?</h2>
+    <p class="section-desc" style="margin-bottom: 40px;">Join thousands of people chatting right now.</p>
+    <button class="btn btn-dark btn-lg" id="cta-start-btn">
+      🚀 Start for free — No sign up
+    </button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">⚡ <span>ZapChat</span></div>
+        <p class="footer-tagline">Meet the world, one zap at a time.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Product</div>
+        <ul class="footer-links">
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Safety</a></li>
+          <li><a href="#">Download App</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Legal</div>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Community Guidelines</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 ZapChat Inc. — Made with ⚡ for the internet generation
+    </div>
+  </footer>
+</div>
+
+
+<!-- ============================
+     PAGE 2: GENDER SELECTION
+     ============================ -->
+<div class="page" id="page-gender" style="background: var(--gray-light); min-height: 100vh;">
+  <div class="gender-page" style="padding-top: 90px;">
+    <div class="gender-container">
+
+      <div class="gender-header animate-slide-up">
+        <h1>Set your vibe ✨</h1>
+        <p>Quick setup before we connect you</p>
+      </div>
+
+      <!-- Step 1: Your gender -->
+      <div class="selection-group">
+        <div class="selection-label">
+          <span class="step-badge">1</span>
+          I am a...
+        </div>
+        <div class="gender-cards" id="gender-select">
+          <div class="gender-card" data-value="male">
+            <span class="card-emoji">👨</span>
+            <div class="gender-card-title">Male</div>
+          </div>
+          <div class="gender-card" data-value="female">
+            <span class="card-emoji">👩</span>
+            <div class="gender-card-title">Female</div>
+          </div>
+          <div class="gender-card" data-value="other">
+            <span class="card-emoji">🧑</span>
+            <div class="gender-card-title">Other</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Looking for -->
+      <div class="selection-group">
+        <div class="selection-label">
+          <span class="step-badge">2</span>
+          I want to talk to...
+        </div>
+        <div class="gender-cards two-col" id="looking-select">
+          <div class="gender-card" data-value="boys">
+            <span class="card-emoji">👨</span>
+            <div class="gender-card-title">Boys</div>
+          </div>
+          <div class="gender-card" data-value="girls">
+            <span class="card-emoji">👩</span>
+            <div class="gender-card-title">Girls</div>
+          </div>
+          <div class="gender-card" data-value="both">
+            <span class="card-emoji">🤝</span>
+            <div class="gender-card-title">Everyone</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continue Bar -->
+      <div class="continue-bar">
+        <div style="display:flex; gap: 12px; width: 100%; max-width: 400px;">
+          <button class="btn btn-ghost" id="gender-back-btn" style="flex: 0 0 auto;">
+            ← Back
+          </button>
+          <button class="btn btn-ghost btn-lg w-full" id="gender-continue-btn" style="flex: 1; opacity: 0.5;">
+            Continue ⚡
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================
+     PAGE 3: SEARCHING
+     ============================ -->
+<div class="page" id="page-searching">
+  <div class="searching-page">
+
+    <!-- Animated ring -->
+    <div class="searching-ring">
+      <div class="searching-ring-circle"></div>
+      <div class="searching-ring-circle"></div>
+      <div class="searching-ring-circle"></div>
+      <div class="searching-avatar">⚡</div>
+    </div>
+
+    <h1 class="searching-title">Finding your match...</h1>
+
+    <p class="searching-message" id="searching-message">Scanning the globe for someone cool... 🌍</p>
+
+    <!-- Wave bars -->
+    <div class="wave-bars">
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+    </div>
+
+    <div class="search-counter">
+      <span id="search-people-count">1,247</span> people online now
+    </div>
+
+    <button class="btn btn-ghost" id="search-cancel-btn">
+      ✕ Cancel
+    </button>
+  </div>
+</div>
+
+
+<!-- ============================
+     PAGE 4: VIDEO CALL
+     ============================ -->
+<div class="page" id="page-videocall">
+  <!-- Hide global navbar on video call -->
+  <div class="videocall-page" style="height: 100dvh; height: 100vh;">
+
+    <!-- Main video area -->
+    <div class="video-main" style="flex:1; position: relative;">
+
+      <!-- Remote video (fullscreen) -->
+      <div class="remote-video-container" id="remote-video-area">
+        <video class="remote-video" id="remote-video" autoplay playsinline style="display:none;"></video>
+        <!-- Placeholder when no actual stream -->
+        <div class="remote-video-placeholder" id="remote-video-placeholder">
+          <div class="remote-avatar" id="remote-avatar">👤</div>
+          <div class="remote-name" id="remote-name">Connecting...</div>
+          <div class="remote-status">
+            <span class="status-dot"></span>
+            Connected
+          </div>
+        </div>
+      </div>
+
+      <!-- Call info overlay (top left) -->
+      <div class="call-info-bar">
+        <div class="call-timer">
+          <span class="rec-dot"></span>
+          <span id="call-timer-display">00:00</span>
+        </div>
+        <div class="call-user-badge" id="call-user-badge">📍 Unknown</div>
+      </div>
+
+      <!-- Self PIP video (top right, draggable) -->
+      <div class="self-video-container" id="self-video-container">
+        <video class="self-video" id="self-video" autoplay playsinline muted style="display:none;"></video>
+        <div class="self-video-placeholder" id="self-video-placeholder"
+             style="display:flex; align-items:center; justify-content:center; height:100%; flex-direction:column; gap:4px; color: white; font-size: 32px; background: #2a2a2a;">
+          <span>😎</span>
+          <span class="self-label">YOU</span>
+        </div>
+        <!-- Camera off overlay -->
+        <div id="self-cam-off" style="display:none; position:absolute;inset:0;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;flex-direction:column;gap:4px;color:white;font-size:24px;">
+          <span>📷</span>
+          <span style="font-size:10px;font-weight:800;">OFF</span>
+        </div>
+      </div>
+
+      <!-- Chat Panel -->
+      <div class="chat-panel" id="chat-panel">
+        <div class="chat-panel-header">
+          <span class="chat-panel-title">💬 In-call Chat</span>
+          <button class="chat-close-btn" id="chat-close-btn">✕</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <!-- Messages injected by JS -->
+        </div>
+        <div class="chat-input-area">
+          <textarea class="chat-input" id="chat-input" placeholder="Type a message..." rows="1"></textarea>
+          <button class="chat-send-btn" id="chat-send-btn">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Control Bar -->
+    <div class="control-bar" id="control-bar">
+      <!-- Left controls -->
+      <div class="control-group">
+        <button class="ctrl-btn" id="ctrl-mic" title="Mute/Unmute">
+          <span class="ctrl-icon">🎙️</span>
+          <span class="ctrl-label">Mic</span>
+        </button>
+        <button class="ctrl-btn" id="ctrl-cam" title="Toggle Camera">
+          <span class="ctrl-icon">📹</span>
+          <span class="ctrl-label">Cam</span>
+        </button>
+        <button class="ctrl-btn" id="ctrl-switch-cam" title="Switch Camera">
+          <span class="ctrl-icon">🔄</span>
+          <span class="ctrl-label">Flip</span>
+        </button>
+      </div>
+
+      <!-- Center controls -->
+      <div class="control-group">
+        <button class="ctrl-btn next-btn" id="ctrl-next" title="Next Person">
+          <span class="ctrl-icon">⏭️</span>
+          <span class="ctrl-label">Next</span>
+        </button>
+        <button class="ctrl-btn danger" id="ctrl-end" title="End Call" style="padding: 10px 18px;">
+          <span class="ctrl-icon">📵</span>
+          <span class="ctrl-label">End</span>
+        </button>
+      </div>
+
+      <!-- Right controls -->
+      <div class="control-group">
+        <button class="ctrl-btn" id="ctrl-chat" title="Open Chat">
+          <span class="ctrl-icon">💬</span>
+          <span class="ctrl-label">Chat</span>
+        </button>
+        <button class="ctrl-btn" id="ctrl-report" title="Report User" style="border-color: var(--coral);">
+          <span class="ctrl-icon">🚩</span>
+          <span class="ctrl-label">Report</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================
+     PAGE 5: PROFILE
+     ============================ -->
+<div class="page" id="page-profile">
+  <div class="profile-page">
+    <div class="profile-container">
+
+      <div style="display:flex; align-items:center; gap:16px; margin-bottom: 32px;">
+        <button class="btn btn-ghost btn-sm" id="profile-back-btn">← Back</button>
+        <h1 style="font-size: clamp(24px, 4vw, 36px);">Your Profile 👤</h1>
+      </div>
+
+      <!-- Profile header card -->
+      <div class="profile-header-card animate-bounce-in">
+        <div class="profile-avatar-wrapper">
+          <div class="profile-avatar" id="profile-avatar">😎</div>
+          <button class="profile-avatar-edit" id="profile-avatar-edit" title="Change avatar">✏️</button>
+        </div>
+        <div class="profile-username" id="profile-username-display">CoolUser</div>
+        <div class="profile-joined" id="profile-joined-display">Joined May 2025</div>
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <div class="profile-stat-value" id="profile-total-calls">0</div>
+            <div class="profile-stat-label">Total Calls</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-value" id="profile-total-minutes">0</div>
+            <div class="profile-stat-label">Minutes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit form -->
+      <div class="profile-form-card">
+        <div class="form-group">
+          <label class="form-label" for="profile-username-input">Username</label>
+          <input class="input" type="text" id="profile-username-input" placeholder="Your username" maxlength="24" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="profile-bio-input">Bio</label>
+          <textarea class="input" id="profile-bio-input" placeholder="Tell people about yourself..." maxlength="160"></textarea>
+          <div class="form-hint">160 characters max</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Gender</label>
+          <div class="locked-field">
+            <span class="lock-icon">🔒</span>
+            <span id="profile-gender-display">♂️ Male</span>
+            <span style="margin-left: auto; font-size: 13px; color: #999;">Cannot be changed</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Interests</label>
+          <div class="interests-grid" id="interests-grid">
+            <!-- Injected by JS -->
+          </div>
+          <div class="form-hint">Select topics you enjoy talking about</div>
+        </div>
+
+        <button class="btn btn-primary btn-lg w-full" id="profile-save-btn" style="margin-top: 8px;">
+          Save Changes ✨
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================
+     PAGE 6: HISTORY
+     ============================ -->
+<div class="page" id="page-history">
+  <div class="history-page">
+    <div class="history-container">
+
+      <div style="display:flex; align-items:center; gap:16px; margin-bottom: 8px;">
+        <button class="btn btn-ghost btn-sm" id="history-back-btn">← Back</button>
+      </div>
+
+      <div class="history-header">
+        <h1>Call History 📞</h1>
+        <p>Your recent conversations</p>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-bottom: 20px;">
+        <button class="btn btn-ghost btn-sm" id="history-clear-btn">🗑️ Clear All</button>
+      </div>
+
+      <div class="history-list" id="history-list">
+        <!-- Injected by JS -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================
+     REPORT MODAL
+     ============================ -->
+<div class="modal-overlay hidden" id="report-modal">
+  <div class="modal-box">
+    <div class="modal-title">🚩 Report User</div>
+    <div class="modal-desc">Why are you reporting this person?</div>
+
+    <div class="modal-options">
+      <div class="modal-option" data-reason="inappropriate">🚫 Inappropriate content</div>
+      <div class="modal-option" data-reason="harassment">😤 Harassment or bullying</div>
+      <div class="modal-option" data-reason="spam">🤖 Spam or bot</div>
+      <div class="modal-option" data-reason="underage">👶 Underage user</div>
+      <div class="modal-option" data-reason="other">❓ Other</div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="report-cancel-btn" style="flex:1;">Cancel</button>
+      <button class="btn btn-coral" id="report-submit-btn" style="flex:1; background: var(--coral); color: white;">
+        Submit Report
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================
+     TOAST CONTAINER
+     ============================ -->
+<div id="toast-container" class="toast-container"></div>
+
+
+<!-- ============================
+     SCRIPTS
+     ============================ -->
+<script src="js/router.js"></script>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js" crossorigin="anonymous"></script>
+<script src="js/socket-client.js"></script>
+<script src="js/landing.js"></script>
+<script src="js/selection.js"></script>
+<script src="js/videocall.js"></script>
+<script src="js/profile.js"></script>
+
+<script>
+  // ===========================
+  // INIT APP
+  // ===========================
+  (function() {
+    // Hide navbar on video call page
+    const navbar = document.getElementById('global-navbar');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileBackdrop = document.getElementById('mobile-menu-backdrop');
+
+    const originalNavigate = Router.navigate.bind(Router);
+    Router.navigate = function(id) {
+      originalNavigate(id);
+      const isVideoCall = id === 'page-videocall' || id === 'page-searching';
+      const hideNav = id === 'page-videocall' || id === 'page-searching';
+      navbar.style.display = hideNav ? 'none' : '';
+      mobileMenu.classList.remove('open');
+      mobileBackdrop?.classList.remove('open');
+    };
+
+    // Bind ALL data-nav elements (including mobile menu)
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.addEventListener('click', function(e) {
+        e.preventDefault();
+        Router.navigate(this.dataset.nav);
+      });
+    });
+
+    // Start on landing
+    Router.navigate('page-landing');
+  })();
+</script>
+
+</body>
+</html>
