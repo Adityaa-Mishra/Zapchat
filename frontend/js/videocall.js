@@ -20,6 +20,7 @@ const VideoCallPage = (() => {
 
   let peerConnection = null;
   let pendingIce = [];
+  let remoteStream = null;
   const rtcConfig = {
     iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
   };
@@ -102,7 +103,18 @@ const VideoCallPage = (() => {
       const remoteVideo = document.getElementById('remote-video');
       const placeholder = document.getElementById('remote-video-placeholder');
       if (!remoteVideo) return;
-      const remoteStream = (event.streams && event.streams[0]) || new MediaStream([event.track]);
+
+      // Use the stream from event if available, otherwise create/use persistent remote stream
+      if (event.streams && event.streams[0]) {
+        remoteStream = event.streams[0];
+      } else {
+        // For browsers that don't include streams, create a single remote stream and add all tracks
+        if (!remoteStream) {
+          remoteStream = new MediaStream();
+        }
+        remoteStream.addTrack(event.track);
+      }
+
       remoteVideo.srcObject = remoteStream;
       remoteVideo.style.display = 'block';
       remoteVideo.play().catch(() => null);
@@ -113,6 +125,8 @@ const VideoCallPage = (() => {
       mediaStream.getTracks().forEach((track) => {
         peerConnection.addTrack(track, mediaStream);
       });
+    remoteStream = null;
+
     }
   }
 
