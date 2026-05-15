@@ -20,6 +20,7 @@ const VideoCallPage = (() => {
 
   let peerConnection = null;
   let pendingIce = [];
+  let videoSender = null;
   const rtcConfig = {
     iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
   };
@@ -111,7 +112,10 @@ const VideoCallPage = (() => {
 
     if (mediaStream) {
       mediaStream.getTracks().forEach((track) => {
-        peerConnection.addTrack(track, mediaStream);
+        const sender = peerConnection.addTrack(track, mediaStream);
+        if (track.kind === 'video') {
+          videoSender = sender;
+        }
       });
     }
   }
@@ -123,6 +127,7 @@ const VideoCallPage = (() => {
       peerConnection.close();
       peerConnection = null;
     }
+    videoSender = null;
 
     const remoteVideo = document.getElementById('remote-video');
     const placeholder = document.getElementById('remote-video-placeholder');
@@ -280,9 +285,47 @@ const VideoCallPage = (() => {
 
   async function switchCamera() {
     facingMode = facingMode === 'user' ? 'environment' : 'user';
-    if (mediaStream) mediaStream.getTracks().forEach((t) => t.stop());
-    await startCamera();
-    Utils.showToast(facingMode === 'user' ? '📷 Front camera' : '📷 Rear camera');
+    try {
+      const newStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode },
+        audio: false
+      });
+      const newVideoTrack = newStream.getVideoTracks()[0];
+      if (!newVideoTrack) {
+        Utils.showToast('Failed to get new camera');
+        return;
+      }
+
+      // Update peer connection video track if we have an active connection
+      if (videoSender && peerConnection) {
+        await videoSender.replaceTrack(newVideoTrack).catch((err) => {
+          console.error('replaceTrack failed:', err);
+          Utils.showToast('Camera switch failed');
+        });
+      }
+
+      // Stop old tracks and update local stream
+      if (mediaStream) {
+        mediaStream.getVideoTracks().forEach((t) => t.stop());
+      }
+      
+      // Merge new video track with existing audio tracks
+      const audioTracks = mediaStream ? mediaStream.getAudioTracks() : [];
+      const updatedStream = new MediaStream([newVideoTrack, ...audioTracks]);
+      mediaStream = updatedStream;
+
+      // Update local video element
+      const selfVideo = document.getElementById('self-video');
+      if (selfVideo) {
+        selfVideo.srcObject = mediaStream;
+        selfVideo.play().catch(() => null);
+      }
+
+      Utils.showToast(facingMode === 'user' ? '📷 Front camera' : '📷 Rear camera');
+    } catch (err) {
+      Utils.showToast('Camera switch failed');
+      console.error('switchCamera error:', err);
+    }
   }
 
   function addMessage(text, type = 'mine') {
