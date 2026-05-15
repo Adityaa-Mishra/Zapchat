@@ -2,17 +2,11 @@ const SocketClient = (() => {
   let socket = null;
   let listenersBound = false;
 
-  const resolveSocketUrl = () => {
-    if (window.APP_SOCKET_URL) return window.APP_SOCKET_URL;
+const resolveSocketUrl = () => {
+  if (window.APP_SOCKET_URL) return window.APP_SOCKET_URL;
 
-    const { protocol, hostname, port } = window.location;
-    if (protocol === 'file:') return 'http://localhost:5000';
-    if (hostname === 'localhost' || hostname === '127.0.0.1') {
-      if (port === '5000') return `${protocol}//${hostname}:5000`;
-      return `${protocol}//${hostname}:5000`;
-    }
-    return window.location.origin;
-  };
+  return 'https://zapchat-4yun.onrender.com';
+};
 
   const normalizeGender = (value) => {
     if (value === 'boys') return 'male';
